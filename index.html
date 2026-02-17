@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Wordpad Pro</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-rust.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* ============================================
+           CSS VARIABLES & THEMES
+           ============================================ */
+        :root {
+            /* Default Dark Theme */
+            --bg-primary: #1e1e1e;
+            --bg-secondary: #252526;
+            --bg-tertiary: #2d2d2d;
+            --bg-hover: #3e3e42;
+            --bg-active: #094771;
+            --text-primary: #cccccc;
+            --text-secondary: #858585;
+            --text-muted: #6b6b6b;
+            --accent: #0e639c;
+            --accent-hover: #1177bb;
+            --border: #3e3e42;
+            --success: #4ec9b0;
+            --error: #f48771;
+            --warning: #cca700;
+            --info: #3794ff;
+            --scrollbar-thumb: #424242;
+            --scrollbar-track: #1e1e1e;
+            --code-bg: #1e1e1e;
+            --blockquote-border: #0e639c;
+            --table-border: #3e3e42;
+            --table-header-bg: #2d2d2d;
+            --drag-over: #37373d;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f3f3f3;
+            --bg-tertiary: #e8e8e8;
+            --bg-hover: #e0e0e0;
+            --bg-active: #cce8ff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --accent: #0066cc;
+            --accent-hover: #0052a3;
+            --border: #d4d4d4;
+            --success: #2d8f61;
+            --error: #d9534f;
+            --warning: #f0ad4e;
+            --info: #5bc0de;
+            --scrollbar-thumb: #c1c1c1;
+            --scrollbar-track: #f1f1f1;
+            --code-bg: #f5f5f5;
+            --blockquote-border: #0066cc;
+            --table-border: #d4d4d4;
+            --table-header-bg: #e8e8e8;
+            --drag-over: #e6f3ff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sepia Theme */
+        [data-theme="sepia"] {
+            --bg-primary: #f4ecd8;
+            --bg-secondary: #e8dcc5;
+            --bg-tertiary: #d9c7a8;
+            --bg-hover: #c9b896;
+            --bg-active: #b8a582;
+            --text-primary: #5b4636;
+            --text-secondary: #7d6b5a;
+            --text-muted: #9a8575;
+            --accent: #8b6f47;
+            --accent-hover: #7a5f3a;
+            --border: #c9b896;
+            --success: #5a7d5a;
+            --error: #a85a5a;
+            --warning: #a88a5a;
+            --info: #5a7da8;
+            --scrollbar-thumb: #a89575;
+            --scrollbar-track: #e8dcc5;
+            --code-bg: #e8dcc5;
+            --blockquote-border: #8b6f47;
+            --table-border: #c9b896;
+            --table-header-bg: #d9c7a8;
+            --drag-over: #d9c7a8;
+            --shadow: rgba(91, 70, 54, 0.15);
+        }
+
+        /* Monokai Theme */
+        [data-theme="monokai"] {
+            --bg-primary: #272822;
+            --bg-secondary: #1e1f1c;
+            --bg-tertiary: #3e3d32;
+            --bg-hover: #49483e;
+            --bg-active: #49483e;
+            --text-primary: #f8f8f2;
+            --text-secondary: #a6a696;
+            --text-muted: #75715e;
+            --accent: #a6e22e;
+            --accent-hover: #b8f336;
+            --border: #49483e;
+            --success: #a6e22e;
+            --error: #f92672;
+            --warning: #e6db74;
+            --info: #66d9ef;
+            --scrollbar-thumb: #49483e;
+            --scrollbar-track: #272822;
+            --code-bg: #1e1f1c;
+            --blockquote-border: #a6e22e;
+            --table-border: #49483e;
+            --table-header-bg: #3e3d32;
+            --drag-over: #49483e;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Dracula Theme */
+        [data-theme="dracula"] {
+            --bg-primary: #282a36;
+            --bg-secondary: #21222c;
+            --bg-tertiary: #44475a;
+            --bg-hover: #6272a4;
+            --bg-active: #44475a;
+            --text-primary: #f8f8f2;
+            --text-secondary: #bfbfbf;
+            --text-muted: #6272a4;
+            --accent: #bd93f9;
+            --accent-hover: #caa9ff;
+            --border: #6272a4;
+            --success: #50fa7b;
+            --error: #ff5555;
+            --warning: #f1fa8c;
+            --info: #8be9fd;
+            --scrollbar-thumb: #6272a4;
+            --scrollbar-track: #282a36;
+            --code-bg: #21222c;
+            --blockquote-border: #bd93f9;
+            --table-border: #6272a4;
+            --table-header-bg: #44475a;
+            --drag-over: #44475a;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Solarized Light Theme */
+        [data-theme="solarized-light"] {
+            --bg-primary: #fdf6e3;
+            --bg-secondary: #eee8d5;
+            --bg-tertiary: #ddd6c1;
+            --bg-hover: #cbc4b0;
+            --bg-active: #b9a894;
+            --text-primary: #657b83;
+            --text-secondary: #839496;
+            --text-muted: #93a1a1;
+            --accent: #268bd2;
+            --accent-hover: #2aa198;
+            --border: #cbc4b0;
+            --success: #859900;
+            --error: #dc322f;
+            --warning: #b58900;
+            --info: #268bd2;
+            --scrollbar-thumb: #93a1a1;
+            --scrollbar-track: #eee8d5;
+            --code-bg: #eee8d5;
+            --blockquote-border: #268bd2;
+            --table-border: #cbc4b0;
+            --table-header-bg: #ddd6c1;
+            --drag-over: #ddd6c1;
+            --shadow: rgba(101, 123, 131, 0.15);
+        }
+
+        /* Solarized Dark Theme */
+        [data-theme="solarized-dark"] {
+            --bg-primary: #002b36;
+            --bg-secondary: #073642;
+            --bg-tertiary: #586e75;
+            --bg-hover: #657b83;
+            --bg-active: #839496;
+            --text-primary: #839496;
+            --text-secondary: #93a1a1;
+            --text-muted: #657b83;
+            --accent: #268bd2;
+            --accent-hover: #2aa198;
+            --border: #586e75;
+            --success: #859900;
+            --error: #dc322f;
+            --warning: #b58900;
+            --info: #268bd2;
+            --scrollbar-thumb: #586e75;
+            --scrollbar-track: #002b36;
+            --code-bg: #073642;
+            --blockquote-border: #268bd2;
+            --table-border: #586e75;
+            --table-header-bg: #586e75;
+            --drag-over: #586e75;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        /* ============================================
+           BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ============================================
+           SIDEBAR
+           ============================================ */
+        .sidebar {
+            width: 320px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .app-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .theme-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-selector label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .theme-select {
+            padding: 6px 10px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .theme-select:focus {
+            border-color: var(--accent);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 15px;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-box {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px 8px 35px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-size: 13px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23858585' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 10px center;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .folder-tree {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        /* ============================================
+           FOLDER TREE ITEMS
+           ============================================ */
+        .tree-item {
+            user-select: none;
+        }
+
+        .tree-header {
+            display: flex;
+            align-items: center;
+            padding: 6px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            gap: 6px;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .tree-header:hover {
+            background: var(--bg-hover);
+        }
+
+        .tree-header.drag-over {
+            background: var(--drag-over);
+            border: 1px dashed var(--accent);
+        }
+
+        .tree-arrow {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .tree-arrow.expanded {
+            transform: rotate(90deg);
+        }
+
+        .tree-arrow.hidden {
+            visibility: hidden;
+        }
+
+        .tree-icon {
+            font-size: 14px;
+        }
+
+        .tree-icon.folder {
+            color: #dcb67a;
+        }
+
+        .tree-icon.document {
+            color: var(--text-secondary);
+        }
+
+        .tree-icon.markdown {
+            color: #519aba;
+        }
+
+        .item-name {
+            flex: 1;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .item-actions {
+            display: none;
+            gap: 4px;
+        }
+
+        .tree-header:hover .item-actions,
+        .tree-item:hover .item-actions {
+            display: flex;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .tree-children {
+            margin-left: 20px;
+            display: none;
+            border-left: 1px solid var(--border);
+            padding-left: 8px;
+        }
+
+        .tree-children.expanded {
+            display: block;
+        }
+
+        .tree-item.active > .tree-header {
+            background: var(--bg-active);
+        }
+
+        .tree-item.dragging {
+            opacity: 0.5;
+        }
+
+        .drag-handle {
+            cursor: grab;
+            color: var(--text-muted);
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            padding: 0 4px;
+        }
+
+        .tree-header:hover .drag-handle {
+            opacity: 1;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        /* ============================================
+           EDITOR AREA
+           ============================================ */
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 10px 15px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 2px;
+            padding-right: 10px;
+            margin-right: 10px;
+            border-right: 1px solid var(--border);
+        }
+
+        .toolbar-group:last-child {
+            border-right: none;
+        }
+
+        .toolbar-btn {
+            padding: 6px 10px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 13px;
+            min-width: 32px;
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        .toolbar-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .toolbar-select {
+            padding: 4px 8px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            border-radius: 3px;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .toolbar-select:focus {
+            border-color: var(--accent);
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            padding: 2px;
+            margin-left: auto;
+        }
+
+        .mode-btn {
+            padding: 6px 12px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .document-title {
+            padding: 15px 20px;
+            font-size: 24px;
+            font-weight: 600;
+            background: var(--bg-primary);
+            border: none;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .document-title:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+        }
+
+        .editor-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--bg-primary);
+            transition: background 0.3s;
+        }
+
+        .editor {
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 600px;
+            padding: 30px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 1.7;
+            outline: none;
+            transition: background 0.3s;
+        }
+
+        .editor:empty:before {
+            content: 'Start typing in Markdown...';
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           MARKDOWN STYLES
+           ============================================ */
+        .editor h1, .editor h2, .editor h3, .editor h4, .editor h5, .editor h6 {
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            font-weight: 600;
+            line-height: 1.3;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .editor h1:hover, .editor h2:hover, .editor h3:hover, 
+        .editor h4:hover, .editor h5:hover, .editor h6:hover {
+            color: var(--accent);
+        }
+
+        .editor h1::before, .editor h2::before, .editor h3::before,
+        .editor h4::before, .editor h5::before, .editor h6::before {
+            content: '▼';
+            position: absolute;
+            left: -20px;
+            color: var(--text-muted);
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .editor h1.collapsed::before, .editor h2.collapsed::before,
+        .editor h3.collapsed::before, .editor h4.collapsed::before,
+        .editor h5.collapsed::before, .editor h6.collapsed::before {
+            transform: rotate(-90deg);
+        }
+
+        .editor h1 { font-size: 2em; border-bottom: 2px solid var(--border); padding-bottom: 0.3em; }
+        .editor h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+        .editor h3 { font-size: 1.25em; }
+        .editor h4 { font-size: 1em; }
+        .editor h5 { font-size: 0.875em; }
+        .editor h6 { font-size: 0.85em; color: var(--text-secondary); }
+
+        .editor p {
+            margin-bottom: 1em;
+        }
+
+        .editor a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .editor a:hover {
+            text-decoration: underline;
+        }
+
+        .editor strong {
+            font-weight: 600;
+        }
+
+        .editor em {
+            font-style: italic;
+        }
+
+        .editor code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: var(--error);
+        }
+
+        .editor pre {
+            background: var(--code-bg);
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1em 0;
+            border: 1px solid var(--border);
+        }
+
+        .editor pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+            font-size: 0.9em;
+        }
+
+        .editor blockquote {
+            border-left: 4px solid var(--blockquote-border);
+            padding-left: 1em;
+            margin: 1em 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .editor ul, .editor ol {
+            margin: 1em 0;
+            padding-left: 2em;
+        }
+
+        .editor li {
+            margin-bottom: 0.5em;
+        }
+
+        .editor table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1em 0;
+        }
+
+        .editor th, .editor td {
+            border: 1px solid var(--table-border);
+            padding: 10px 15px;
+            text-align: left;
+        }
+
+        .editor th {
+            background: var(--table-header-bg);
+            font-weight: 600;
+        }
+
+        .editor tr:nth-child(even) {
+            background: var(--bg-tertiary);
+        }
+
+        .editor hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2em 0;
+        }
+
+        .editor img {
+            max-width: 100%;
+            height: auto;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+            border-radius: 4px;
+        }
+
+        .editor img:hover {
+            border-color: var(--accent);
+        }
+
+        .editor img.resizing {
+            border-color: var(--accent);
+        }
+
+        /* Math styles */
+        .editor .katex {
+            font-size: 1.1em;
+        }
+
+        .editor .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 1em 0;
+        }
+
+        /* Folded content */
+        .folded-content {
+            display: none;
+        }
+
+        .fold-indicator {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            font-size: 11px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .fold-indicator:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           EMPTY STATE
+           ============================================ */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* ============================================
+           CONTEXT MENU
+           ============================================ */
+        .context-menu {
+            position: fixed;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 6px 0;
+            min-width: 180px;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .context-menu-item {
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .context-menu-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .context-menu-item i {
+            width: 16px;
+            text-align: center;
+        }
+
+        .context-menu-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 6px 0;
+        }
+
+        .context-menu-item.danger {
+            color: var(--error);
+        }
+
+        .context-menu-item.danger:hover {
+            background: rgba(244, 135, 113, 0.1);
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px;
+            min-width: 350px;
+            max-width: 500px;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .modal-textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-bottom: 20px;
+            min-height: 100px;
+            resize: vertical;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .modal-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .modal-btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .modal-btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .modal-btn-secondary:hover {
+            background: var(--bg-hover);
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1002;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px var(--shadow);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 250px;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error);
+        }
+
+        .toast.warning {
+            border-left: 4px solid var(--warning);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--info);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .hidden {
+            display: none !important;
+        }
+
+        .markdown-help {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.2s;
+        }
+
+        .markdown-help:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* Export Dropdown */
+        .export-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .export-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--bg-secondary);
+            min-width: 220px;
+            z-index: 1000;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px var(--shadow);
+            top: 100%;
+            right: 0;
+            margin-top: 4px;
+        }
+
+        .export-dropdown-content.show {
+            display: block;
+        }
+
+        .export-option {
+            padding: 10px 15px;
+            color: var(--text-primary);
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .export-option:last-child {
+            border-bottom: none;
+        }
+
+        .export-option:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .export-option.disabled {
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .export-option.disabled:hover {
+            background-color: transparent;
+        }
+
+        .export-option-group {
+            padding: 8px 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            background-color: var(--bg-tertiary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 280px;
+            }
+            
+            .toolbar {
+                padding: 8px 10px;
+            }
+            
+            .toolbar-group {
+                margin-right: 5px;
+                padding-right: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="header-top">
+                    <div class="app-title">📝 Wordpad Pro</div>
+                    <div class="theme-selector">
+                        <label for="themeSelect">Theme:</label>
+                        <select id="themeSelect" class="theme-select" onchange="app.changeTheme(this.value)">
+                            <option value="dark">Dark</option>
+                            <option value="light">Light</option>
+                            <option value="sepia">Sepia</option>
+                            <option value="monokai">Monokai</option>
+                            <option value="dracula">Dracula</option>
+                            <option value="solarized-light">Solarized Light</option>
+                            <option value="solarized-dark">Solarized Dark</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="app.createDocument()">
+                        <span>📄</span>
+                        <span>Note</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.createFolder()">
+                        <span>📁</span>
+                        <span>Folder</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="wordCount">0</div>
+                    <div class="stat-label">Words</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="charCount">0</div>
+                    <div class="stat-label">Chars</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="readTime">0</div>
+                    <div class="stat-label">Min</div>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search notes..." id="searchInput" oninput="app.searchNotes()">
+            </div>
+
+            <div class="folder-tree" id="folderTree">
+                <!-- Folder tree rendered by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Editor Container -->
+        <div class="editor-container">
+            <div id="editorArea">
+                <div class="toolbar">
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="app.formatDoc('bold')" title="Bold (Ctrl+B)"><b>B</b></button>
+                        <button class="toolbar-btn" onclick="app.formatDoc('italic')" title="Italic (Ctrl+I)"><i>I</i></button>
+                        <button class="toolbar-btn" onclick="app.formatDoc('underline')" title="Underline (Ctrl+U)"><u>U</u></button>
+                        <button class="toolbar-btn" onclick="app.formatDoc('strikeThrough')" title="Strikethrough"><s>S</s></button>
+                    </div>
+                    <div class="toolbar-group">
+                        <select class="toolbar-select" onchange="app.formatDoc('formatBlock', this.value)" title="Heading">
+                            <option value="p">Paragraph</option>
+                            <option value="h1">Heading 1</option>
+                            <option value="h2">Heading 2</option>
+                            <option value="h3">Heading 3</option>
+                            <option value="h4">Heading 4</option>
+                            <option value="blockquote">Quote</option>
+                        </select>
+                        <select class="toolbar-select" onchange="app.formatDoc('fontName', this.value)" title="Font">
+                            <option value="Arial">Arial</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Courier New">Courier New</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Verdana">Verdana</option>
+                            <option value="Trebuchet MS">Trebuchet MS</option>
+                            <option value="Impact">Impact</option>
+                            <option value="Comic Sans MS">Comic Sans MS</option>
+                            <option value="Palatino Linotype">Palatino</option>
+                            <option value="Garamond">Garamond</option>
+                            <option value="Bookman">Bookman</option>
+                            <option value="Avant Garde">Avant Garde</option>
+                        </select>
+                        <select class="toolbar-select" onchange="app.formatDoc('fontSize', this.value)" title="Size">
+                            <option value="3">Normal</option>
+                            <option value="1">Small</option>
+                            <option value="2">Medium</option>
+                            <option value="5">Large</option>
+                            <option value="6">Extra Large</option>
+                            <option value="7">Huge</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="app.formatDoc('justifyLeft')" title="Align Left">⬅</button>
+                        <button class="toolbar-btn" onclick="app.formatDoc('justifyCenter')" title="Align Center">⬌</button>
+                        <button class="toolbar-btn" onclick="app.formatDoc('justifyRight')" title="Align Right">➡</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="app.formatDoc('insertUnorderedList')" title="Bullet List">•</button>
+                        <button class="toolbar-btn" onclick="app.formatDoc('insertOrderedList')" title="Numbered List">1.</button>
+                    </div>
+                    <div class="toolbar-group">
+                        <button class="toolbar-btn" onclick="app.pasteImage()" title="Paste Image">🖼</button>
+                        <button class="toolbar-btn" onclick="app.insertCodeBlock()" title="Insert Code Block">&lt;/&gt;</button>
+                        <button class="toolbar-btn" onclick="app.insertMath()" title="Insert Math">∑</button>
+                        <div class="export-dropdown">
+                            <button class="toolbar-btn" onclick="app.toggleExportMenu()" title="Export">📥</button>
+                            <div class="export-dropdown-content" id="exportMenu">
+                                <div class="export-option-group">Export All Data</div>
+                                <div class="export-option" onclick="app.exportAsZip()">📦 As ZIP</div>
+                                <div class="export-option-group">Export Document</div>
+                                <div class="export-option" onclick="app.exportDocumentAsMarkdown()" id="exportMdOption">📝 As Markdown</div>
+                                <div class="export-option" onclick="app.exportDocumentAsPdf()" id="exportPdfOption">📄 As PDF</div>
+                                <div class="export-option" onclick="app.exportDocumentAsRtf()" id="exportRtfOption">📰 As RTF</div>
+                            </div>
+                        </div>
+                        <button class="toolbar-btn" onclick="app.deleteCurrentDoc()" title="Delete">🗑</button>
+                    </div>
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="editModeBtn" onclick="app.setMode('edit')">Edit</button>
+                        <button class="mode-btn" id="previewModeBtn" onclick="app.setMode('preview')">Preview</button>
+                    </div>
+                </div>
+
+                <input type="text" class="document-title" id="docTitle" placeholder="Document Title" oninput="app.updateDocumentTitle()">
+                
+                <div class="editor-wrapper">
+                    <div class="editor" id="editor" contenteditable="true" oninput="app.onEditorInput()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon">📝</div>
+                <h2>Select or create a document</h2>
+                <p>Choose a document from the sidebar or create a new one</p>
+                <p style="margin-top: 20px; font-size: 12px; color: var(--text-muted);">
+                    💡 Tip: Use Markdown for formatting. Type # for headers, **bold**, *italic*, `code`
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Markdown Help -->
+    <div class="markdown-help" onclick="app.showMarkdownHelp()">
+        📖 Markdown Guide
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <div class="context-menu-item" onclick="app.renameItem()">
+            <i>✏️</i> Rename
+        </div>
+        <div class="context-menu-item" onclick="app.addSubfolder()">
+            <i>📁</i> New Subfolder
+        </div>
+        <div class="context-menu-item" onclick="app.addDocument()">
+            <i>📄</i> New Document
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" onclick="app.duplicateItem()">
+            <i>📋</i> Duplicate
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item danger" onclick="app.deleteItem()">
+            <i>🗑</i> Delete
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-title" id="modalTitle">Enter Name</div>
+            <input type="text" class="modal-input" id="modalInput" placeholder="Name">
+            <textarea class="modal-textarea hidden" id="modalTextarea" placeholder="Content"></textarea>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" onclick="app.closeModal()">Cancel</button>
+                <button class="modal-btn modal-btn-primary" onclick="app.confirmModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ============================================
+        // APPLICATION STATE & CONFIGURATION
+        // ============================================
+        const app = {
+            data: {
+                folders: [],
+                documents: [],
+                nextId: 1,
+                theme: 'dark',
+                collapsedHeaders: {}
+            },
+            
+            currentDocId: null,
+            contextMenuItem: null,
+            modalCallback: null,
+            draggedItem: null,
+            draggedType: null,
+            editMode: true,
+            autoSaveTimer: null,
+            
+            // ============================================
+            // INITIALIZATION
+            // ============================================
+            init() {
+                this.loadData();
+                this.applyTheme(this.data.theme);
+                this.renderFolderTree();
+                this.setupEventListeners();
+                this.configureMarked();
+                
+                // Load saved theme
+                document.getElementById('themeSelect').value = this.data.theme;
+            },
+            
+            setupEventListeners() {
+                // Handle paste for images
+                document.getElementById('editor').addEventListener('paste', (e) => this.handlePaste(e));
+                
+                // Close context menu and export menu on click outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.context-menu')) {
+                        document.getElementById('contextMenu').style.display = 'none';
+                    }
+                    if (!e.target.closest('.export-dropdown')) {
+                        document.getElementById('exportMenu').classList.remove('show');
+                    }
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey || e.metaKey) {
+                        if (e.key === 's') {
+                            e.preventDefault();
+                            this.saveData();
+                            this.showToast('Saved!', 'success');
+                        }
+                        if (e.key === 'b') {
+                            e.preventDefault();
+                            this.formatDoc('bold');
+                        }
+                        if (e.key === 'i') {
+                            e.preventDefault();
+                            this.formatDoc('italic');
+                        }
+                        if (e.key === 'u') {
+                            e.preventDefault();
+                            this.formatDoc('underline');
+                        }
+                    }
+                });
+                
+                // Handle header clicks for folding
+                document.getElementById('editor').addEventListener('click', (e) => {
+                    if (e.target.tagName.match(/^H[1-6]$/)) {
+                        this.toggleHeaderFold(e.target);
+                    }
+                });
+            },
+            
+            // ============================================
+            // MARKDOWN CONFIGURATION
+            // ============================================
+            configureMarked() {
+                marked.setOptions({
+                    breaks: true,
+                    gfm: true,
+                    highlight: function(code, lang) {
+                        if (Prism.languages[lang]) {
+                            return Prism.highlight(code, Prism.languages[lang], lang);
+                        }
+                        return code;
+                    }
+                });
+                
+                // Custom renderer for headers with fold functionality
+                const renderer = new marked.Renderer();
+                const originalHeading = renderer.heading.bind(renderer);
+                
+                renderer.heading = function(text, level) {
+                    const id = 'header-' + Math.random().toString(36).substr(2, 9);
+                    return `<h${level} id="${id}" data-level="${level}">${text}</h${level}>`;
+                };
+                
+                marked.use({ renderer });
+            },
+            
+            // ============================================
+            // LOCAL STORAGE
+            // ============================================
+            loadData() {
+                const saved = localStorage.getItem('wordpadProData');
+                if (saved) {
+                    this.data = JSON.parse(saved);
+                } else {
+                    // Create default folder structure
+                    this.data.folders = [
+                        { id: 1, name: 'My Documents', parentId: null, expanded: true },
+                        { id: 2, name: 'Work', parentId: 1, expanded: false },
+                        { id: 3, name: 'Personal', parentId: 1, expanded: false }
+                    ];
+                    this.data.documents = [
+                        { 
+                            id: 1, 
+                            title: 'Welcome', 
+                            content: `# Welcome to Wordpad Pro! 🎉
+
+## Features
+
+### Markdown Support
+Write in **Markdown** for beautiful formatting:
+- **Bold** text with \`**bold**\`
+- *Italic* text with \`*italic*\`
+- \`Inline code\` with backticks
+- [Links](https://example.com)
+
+### Code Blocks
+\`\`\`javascript
+function hello() {
+    console.log("Hello, World!");
+}
+\`\`\`
+
+### Math Equations
+Inline math: $E = mc^2$
+
+Block math:
+$$
+\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}
+$$
+
+### Tables
+| Feature | Status |
+|---------|--------|
+| Markdown | ✅ |
+| Math | ✅ |
+| Code | ✅ |
+| Themes | ✅ |
+
+### Foldable Headers
+Click on any header to fold/unfold its content!
+
+---
+
+*Happy writing!* ✨`,
+                            folderId: 1, 
+                            updatedAt: new Date().toISOString(),
+                            type: 'markdown'
+                        }
+                    ];
+                    this.data.nextId = 4;
+                    this.data.theme = 'dark';
+                    this.saveData();
+                }
+            },
+            
+            saveData() {
+                localStorage.setItem('wordpadProData', JSON.stringify(this.data));
+            },
+            
+            // ============================================
+            // THEME MANAGEMENT
+            // ============================================
+            changeTheme(theme) {
+                this.data.theme = theme;
+                this.applyTheme(theme);
+                this.saveData();
+                this.showToast(`Theme changed to ${theme}`, 'info');
+            },
+            
+            applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                
+                // Update Prism theme based on app theme
+                const prismThemes = {
+                    'dark': 'prism-tomorrow',
+                    'light': 'prism',
+                    'sepia': 'prism',
+                    'monokai': 'prism',
+                    'dracula': 'prism-dracula',
+                    'solarized-light': 'prism-solarizedlight',
+                    'solarized-dark': 'prism-solarizeddark'
+                };
+                
+                // Remove old prism theme
+                document.querySelectorAll('link[href*="prism"]').forEach(link => {
+                    if (link.href.includes('themes')) {
+                        link.remove();
+                    }
+                });
+                
+                // Add new prism theme
+                const prismTheme = prismThemes[theme] || 'prism-tomorrow';
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = `https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/${prismTheme}.min.css`;
+                document.head.appendChild(link);
+            },
+            
+            // ============================================
+            // FOLDER TREE RENDERING
+            // ============================================
+            renderFolderTree(filter = '') {
+                const tree = document.getElementById('folderTree');
+                tree.innerHTML = '';
+
+                const rootFolders = this.data.folders.filter(f => f.parentId === null);
+                rootFolders.forEach(folder => {
+                    tree.appendChild(this.renderFolder(folder, filter));
+                });
+
+                // Show documents not in folders
+                const rootDocs = this.data.documents.filter(d => !d.folderId || d.folderId === null);
+                rootDocs.forEach(doc => {
+                    if (doc.title.toLowerCase().includes(filter.toLowerCase())) {
+                        tree.appendChild(this.renderDocument(doc));
+                    }
+                });
+            },
+            
+            renderFolder(folder, filter = '') {
+                const folderDiv = document.createElement('div');
+                folderDiv.className = 'tree-item';
+                folderDiv.setAttribute('draggable', 'true');
+                folderDiv.dataset.type = 'folder';
+                folderDiv.dataset.id = folder.id;
+                
+                const children = this.data.folders.filter(f => f.parentId === folder.id);
+                const docs = this.data.documents.filter(d => d.folderId === folder.id);
+                
+                folderDiv.innerHTML = `
+                    <div class="tree-header" 
+                         oncontextmenu="app.showContextMenu(event, 'folder', ${folder.id})"
+                         ondragover="app.handleDragOver(event, ${folder.id})"
+                         ondragleave="app.handleDragLeave(event)"
+                         ondrop="app.handleDrop(event, ${folder.id})">
+                        <span class="drag-handle" onmousedown="app.startDrag(event, 'folder', ${folder.id})">⋮⋮</span>
+                        <div class="tree-arrow ${folder.expanded ? 'expanded' : ''} ${children.length === 0 && docs.length === 0 ? 'hidden' : ''}" 
+                             onclick="app.toggleFolder(${folder.id})">▶</div>
+                        <span class="tree-icon folder">📁</span>
+                        <span class="item-name">${this.escapeHtml(folder.name)}</span>
+                        <div class="item-actions">
+                            <button class="action-btn" onclick="event.stopPropagation(); app.addItem(${folder.id})" title="Add">+</button>
+                            <button class="action-btn" onclick="event.stopPropagation(); app.renameFolder(${folder.id})" title="Rename">✏️</button>
+                        </div>
+                    </div>
+                    <div class="tree-children ${folder.expanded ? 'expanded' : ''}" id="folder-${folder.id}">
+                    </div>
+                `;
+
+                const childrenDiv = folderDiv.querySelector('.tree-children');
+                
+                children.forEach(child => {
+                    childrenDiv.appendChild(this.renderFolder(child, filter));
+                });
+
+                docs.forEach(doc => {
+                    if (filter === '' || doc.title.toLowerCase().includes(filter.toLowerCase())) {
+                        childrenDiv.appendChild(this.renderDocument(doc));
+                    }
+                });
+
+                // Add drag events
+                folderDiv.addEventListener('dragstart', (e) => this.handleDragStart(e, 'folder', folder.id));
+                folderDiv.addEventListener('dragend', this.handleDragEnd);
+
+                return folderDiv;
+            },
+            
+            renderDocument(doc) {
+                const docDiv = document.createElement('div');
+                docDiv.className = 'tree-item' + (doc.id === this.currentDocId ? ' active' : '');
+                docDiv.setAttribute('draggable', 'true');
+                docDiv.dataset.type = 'document';
+                docDiv.dataset.id = doc.id;
+                docDiv.onclick = () => this.openDocument(doc.id);
+                docDiv.oncontextmenu = (e) => this.showContextMenu(e, 'document', doc.id);
+                
+                const icon = doc.type === 'markdown' ? '📝' : '📄';
+                
+                docDiv.innerHTML = `
+                    <span class="drag-handle" onmousedown="app.startDrag(event, 'document', ${doc.id})">⋮⋮</span>
+                    <span class="tree-icon document">${icon}</span>
+                    <span class="item-name">${this.escapeHtml(doc.title)}</span>
+                    <div class="item-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); app.renameDocument(${doc.id})" title="Rename">✏️</button>
+                    </div>
+                `;
+                
+                // Add drag events
+                docDiv.addEventListener('dragstart', (e) => this.handleDragStart(e, 'document', doc.id));
+                docDiv.addEventListener('dragend', this.handleDragEnd);
+                docDiv.addEventListener('dragover', (e) => this.handleDocDragOver(e, doc.id));
+                docDiv.addEventListener('dragleave', (e) => this.handleDragLeave(e));
+                docDiv.addEventListener('drop', (e) => this.handleDropOnDocument(e, doc.id));
+                
+                return docDiv;
+            },
+            
+            // ============================================
+            // DRAG AND DROP
+            // ============================================
+            startDrag(e, type, id) {
+                e.stopPropagation();
+                this.draggedItem = { type, id };
+                this.draggedType = type;
+            },
+            
+            handleDragStart(e, type, id) {
+                this.draggedItem = { type, id };
+                this.draggedType = type;
+                e.target.closest('.tree-item').classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', JSON.stringify({ type, id }));
+            },
+            
+            handleDragEnd(e) {
+                document.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
+                document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+                this.draggedItem = null;
+                this.draggedType = null;
+            },
+            
+            handleDragOver(e, folderId) {
+                e.preventDefault();
+                if (!this.draggedItem) return;
+                
+                if (this.draggedItem.type === 'folder' && this.isDescendant(folderId, this.draggedItem.id)) {
+                    e.dataTransfer.dropEffect = 'none';
+                    return;
+                }
+                
+                e.dataTransfer.dropEffect = 'move';
+                const folderHeader = e.target.closest('.tree-header');
+                if (folderHeader) {
+                    folderHeader.classList.add('drag-over');
+                }
+            },
+            
+            handleDocDragOver(e, docId) {
+                e.preventDefault();
+                if (!this.draggedItem || this.draggedItem.type !== 'document') return;
+                
+                e.dataTransfer.dropEffect = 'move';
+                const docItem = e.target.closest('.tree-item');
+                if (docItem) {
+                    docItem.classList.add('drag-over');
+                }
+            },
+            
+            handleDragLeave(e) {
+                const target = e.target.closest('.tree-header, .tree-item');
+                if (target) {
+                    target.classList.remove('drag-over');
+                }
+            },
+            
+            handleDrop(e, targetFolderId) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const folderHeader = e.target.closest('.tree-header');
+                if (folderHeader) {
+                    folderHeader.classList.remove('drag-over');
+                }
+                
+                if (!this.draggedItem) return;
+                
+                if (this.draggedItem.type === 'folder' && this.isDescendant(targetFolderId, this.draggedItem.id)) {
+                    this.showToast('Cannot move folder into itself or its subfolders', 'error');
+                    return;
+                }
+                
+                if (this.draggedItem.type === 'folder') {
+                    const folder = this.data.folders.find(f => f.id === this.draggedItem.id);
+                    if (folder) {
+                        folder.parentId = targetFolderId;
+                        folder.expanded = true;
+                        this.showToast(`Moved folder "${folder.name}"`, 'success');
+                    }
+                } else if (this.draggedItem.type === 'document') {
+                    const doc = this.data.documents.find(d => d.id === this.draggedItem.id);
+                    if (doc) {
+                        doc.folderId = targetFolderId;
+                        this.showToast(`Moved document "${doc.title}" to folder`, 'success');
+                    }
+                }
+                
+                this.saveData();
+                this.renderFolderTree();
+            },
+            
+            handleDropOnDocument(e, targetDocId) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const docItem = e.target.closest('.tree-item');
+                if (docItem) {
+                    docItem.classList.remove('drag-over');
+                }
+                
+                if (!this.draggedItem || this.draggedItem.type !== 'document') return;
+                if (this.draggedItem.id === targetDocId) return;
+                
+                const draggedDoc = this.data.documents.find(d => d.id === this.draggedItem.id);
+                const targetDoc = this.data.documents.find(d => d.id === targetDocId);
+                
+                if (draggedDoc && targetDoc) {
+                    draggedDoc.folderId = targetDoc.folderId;
+                    
+                    const draggedIndex = this.data.documents.indexOf(draggedDoc);
+                    const targetIndex = this.data.documents.indexOf(targetDoc);
+                    
+                    this.data.documents.splice(draggedIndex, 1);
+                    this.data.documents.splice(targetIndex, 0, draggedDoc);
+                    
+                    this.showToast('Reordered documents', 'success');
+                    this.saveData();
+                    this.renderFolderTree();
+                }
+            },
+            
+            isDescendant(parentId, childId) {
+                if (parentId === childId) return true;
+                const child = this.data.folders.find(f => f.id === childId);
+                if (!child) return false;
+                if (child.parentId === null) return false;
+                return this.isDescendant(parentId, child.parentId);
+            },
+            
+            // ============================================
+            // FOLDER OPERATIONS
+            // ============================================
+            createFolder(parentId = null) {
+                const name = prompt('Enter folder name:', 'New Folder');
+                if (name) {
+                    const newFolder = {
+                        id: this.data.nextId++,
+                        name: name,
+                        parentId: parentId,
+                        expanded: true
+                    };
+                    
+                    this.data.folders.push(newFolder);
+                    this.saveData();
+                    this.renderFolderTree();
+                    this.showToast(`Created folder "${name}"`, 'success');
+                }
+            },
+            
+            createDocument(folderId = null) {
+                const newDoc = {
+                    id: this.data.nextId++,
+                    title: 'Untitled Document',
+                    content: '',
+                    folderId: folderId,
+                    updatedAt: new Date().toISOString(),
+                    type: 'markdown'
+                };
+                
+                this.data.documents.push(newDoc);
+                this.saveData();
+                this.renderFolderTree();
+                this.openDocument(newDoc.id);
+                this.showToast('Created new document', 'success');
+            },
+            
+            toggleFolder(folderId) {
+                const folder = this.data.folders.find(f => f.id === folderId);
+                if (folder) {
+                    folder.expanded = !folder.expanded;
+                    this.saveData();
+                    this.renderFolderTree();
+                }
+            },
+            
+            // ============================================
+            // DOCUMENT OPERATIONS
+            // ============================================
+            openDocument(docId) {
+                this.currentDocId = docId;
+                const doc = this.data.documents.find(d => d.id === docId);
+                
+                if (doc) {
+                    document.getElementById('emptyState').classList.add('hidden');
+                    document.getElementById('editorArea').classList.remove('hidden');
+                    document.getElementById('docTitle').value = doc.title;
+                    
+                    if (this.editMode) {
+                        document.getElementById('editor').contentEditable = 'true';
+                        document.getElementById('editor').innerHTML = doc.content;
+                    } else {
+                        this.renderPreview();
+                    }
+                    
+                    this.updateStats();
+                    this.renderFolderTree();
+                }
+            },
+            
+            renderPreview() {
+                const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                if (!doc) return;
+                
+                document.getElementById('editor').contentEditable = 'false';
+                
+                // Convert markdown to HTML
+                let html = marked.parse(doc.content);
+                
+                // Process math equations
+                html = this.processMath(html);
+                
+                document.getElementById('editor').innerHTML = html;
+                
+                // Apply header folding
+                this.applyHeaderFolding();
+                
+                // Highlight code blocks
+                Prism.highlightAll();
+            },
+            
+            processMath(html) {
+                // Process inline math $...$
+                html = html.replace(/\$([^\$]+)\$/g, (match, equation) => {
+                    try {
+                        return katex.renderToString(equation.trim(), { displayMode: false });
+                    } catch (e) {
+                        return match;
+                    }
+                });
+                
+                // Process display math $$...$$
+                html = html.replace(/\$\$([\s\S]*?)\$\$/g, (match, equation) => {
+                    try {
+                        return katex.renderToString(equation.trim(), { displayMode: true });
+                    } catch (e) {
+                        return match;
+                    }
+                });
+                
+                return html;
+            },
+            
+            applyHeaderFolding() {
+                const headers = document.getElementById('editor').querySelectorAll('h1, h2, h3, h4, h5, h6');
+                
+                headers.forEach((header, index) => {
+                    const headerId = `header-${this.currentDocId}-${index}`;
+                    header.id = headerId;
+                    header.style.cursor = 'pointer';
+                    
+                    // Add click handler
+                    header.onclick = (e) => {
+                        e.stopPropagation();
+                        this.toggleHeaderFold(header);
+                    };
+                    
+                    // Check if should be collapsed
+                    const collapseKey = `${this.currentDocId}-${headerId}`;
+                    if (this.data.collapsedHeaders[collapseKey]) {
+                        header.classList.add('collapsed');
+                        this.foldHeader(header);
+                    }
+                });
+            },
+            
+            toggleHeaderFold(header) {
+                const collapseKey = `${this.currentDocId}-${header.id}`;
+                
+                if (header.classList.contains('collapsed')) {
+                    // Expand
+                    header.classList.remove('collapsed');
+                    this.unfoldHeader(header);
+                    delete this.data.collapsedHeaders[collapseKey];
+                } else {
+                    // Collapse
+                    header.classList.add('collapsed');
+                    this.foldHeader(header);
+                    this.data.collapsedHeaders[collapseKey] = true;
+                }
+                
+                this.saveData();
+            },
+            
+            foldHeader(header) {
+                const level = parseInt(header.tagName.charAt(1));
+                let next = header.nextElementSibling;
+                const foldedElements = [];
+                
+                while (next) {
+                    if (next.tagName.match(/^H[1-6]$/)) {
+                        const nextLevel = parseInt(next.tagName.charAt(1));
+                        if (nextLevel <= level) break;
+                    }
+                    
+                    foldedElements.push(next);
+                    next = next.nextElementSibling;
+                }
+                
+                foldedElements.forEach(el => {
+                    el.classList.add('folded-content');
+                    el.style.display = 'none';
+                });
+                
+                // Add fold indicator
+                if (!header.querySelector('.fold-indicator')) {
+                    const indicator = document.createElement('span');
+                    indicator.className = 'fold-indicator';
+                    indicator.textContent = `${foldedElements.length} hidden`;
+                    indicator.onclick = (e) => {
+                        e.stopPropagation();
+                        this.toggleHeaderFold(header);
+                    };
+                    header.appendChild(indicator);
+                }
+            },
+            
+            unfoldHeader(header) {
+                const folded = document.getElementById('editor').querySelectorAll('.folded-content');
+                folded.forEach(el => {
+                    el.classList.remove('folded-content');
+                    el.style.display = '';
+                });
+                
+                const indicator = header.querySelector('.fold-indicator');
+                if (indicator) indicator.remove();
+            },
+            
+            updateDocumentTitle() {
+                if (this.currentDocId) {
+                    const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                    if (doc) {
+                        doc.title = document.getElementById('docTitle').value;
+                        doc.updatedAt = new Date().toISOString();
+                        this.saveData();
+                        this.renderFolderTree();
+                    }
+                }
+            },
+            
+            updateDocumentContent() {
+                if (this.currentDocId) {
+                    const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                    if (doc) {
+                        if (this.editMode) {
+                            doc.content = document.getElementById('editor').innerHTML;
+                        }
+                        doc.updatedAt = new Date().toISOString();
+                    }
+                }
+            },
+            
+            onEditorInput() {
+                clearTimeout(this.autoSaveTimer);
+                this.autoSaveTimer = setTimeout(() => {
+                    this.autoSave();
+                }, 1000);
+            },
+            
+            autoSave() {
+                this.updateDocumentContent();
+                this.saveData();
+                this.updateStats();
+            },
+            
+            deleteCurrentDoc() {
+                if (this.currentDocId && confirm('Delete this document?')) {
+                    const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                    this.data.documents = this.data.documents.filter(d => d.id !== this.currentDocId);
+                    this.currentDocId = null;
+                    this.saveData();
+                    this.renderFolderTree();
+                    document.getElementById('editorArea').classList.add('hidden');
+                    document.getElementById('emptyState').classList.remove('hidden');
+                    this.showToast(`Deleted "${doc.title}"`, 'warning');
+                }
+            },
+            
+            duplicateDocument(docId) {
+                const doc = this.data.documents.find(d => d.id === docId);
+                if (doc) {
+                    const newDoc = {
+                        ...doc,
+                        id: this.data.nextId++,
+                        title: doc.title + ' (Copy)',
+                        updatedAt: new Date().toISOString()
+                    };
+                    this.data.documents.push(newDoc);
+                    this.saveData();
+                    this.renderFolderTree();
+                    this.showToast(`Duplicated "${doc.title}"`, 'success');
+                }
+            },
+            
+            // ============================================
+            // EDITOR FUNCTIONS
+            // ============================================
+            formatDoc(command, value = null) {
+                document.execCommand(command, false, value);
+                document.getElementById('editor').focus();
+                this.onEditorInput();
+            },
+            
+            setMode(mode) {
+                this.editMode = mode === 'edit';
+                
+                document.getElementById('editModeBtn').classList.toggle('active', this.editMode);
+                document.getElementById('previewModeBtn').classList.toggle('active', !this.editMode);
+                
+                if (this.currentDocId) {
+                    if (this.editMode) {
+                        const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                        document.getElementById('editor').contentEditable = 'true';
+                        document.getElementById('editor').innerHTML = doc.content;
+                    } else {
+                        this.renderPreview();
+                    }
+                }
+            },
+            
+            insertCodeBlock() {
+                const code = prompt('Enter your code:');
+                if (code) {
+                    const lang = prompt('Enter language (javascript, python, css, etc.):', 'javascript') || 'javascript';
+                    const codeBlock = `\`\`\`${lang}\n${code}\n\`\`\`\n\n`;
+                    this.insertAtCursor(codeBlock);
+                }
+            },
+            
+            insertMath() {
+                const math = prompt('Enter LaTeX equation:');
+                if (math) {
+                    const isDisplay = confirm('Click OK for display math ($$), Cancel for inline math ($)');
+                    const mathBlock = isDisplay ? `$$\n${math}\n$$\n\n` : `$${math}$ `;
+                    this.insertAtCursor(mathBlock);
+                }
+            },
+            
+            insertAtCursor(text) {
+                const editor = document.getElementById('editor');
+                editor.focus();
+                
+                const selection = window.getSelection();
+                if (selection.rangeCount > 0) {
+                    const range = selection.getRangeAt(0);
+                    range.deleteContents();
+                    range.insertNode(document.createTextNode(text));
+                } else {
+                    editor.innerHTML += text;
+                }
+                
+                this.onEditorInput();
+            },
+            
+            handlePaste(e) {
+                const items = e.clipboardData.items;
+                
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.indexOf('image') !== -1) {
+                        e.preventDefault();
+                        const blob = items[i].getAsFile();
+                        const reader = new FileReader();
+                        
+                        reader.onload = (event) => {
+                            const img = document.createElement('img');
+                            img.src = event.target.result;
+                            img.style.maxWidth = '100%';
+                            img.contentEditable = "false";
+                            
+                            this.makeImageResizable(img);
+                            
+                            const selection = window.getSelection();
+                            if (selection.rangeCount > 0) {
+                                selection.getRangeAt(0).insertNode(img);
+                            } else {
+                                document.getElementById('editor').appendChild(img);
+                            }
+                            
+                            this.autoSave();
+                        };
+                        
+                        reader.readAsDataURL(blob);
+                    }
+                }
+            },
+            
+            pasteImage() {
+                document.getElementById('editor').focus();
+            },
+            
+            makeImageResizable(img) {
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    document.querySelectorAll('.editor img').forEach(i => {
+                        i.classList.remove('resizing');
+                        i.style.cursor = 'pointer';
+                    });
+                    
+                    this.classList.add('resizing');
+                    this.style.cursor = 'nwse-resize';
+                    
+                    let isResizing = false;
+                    let startX, startY, startWidth, startHeight;
+                    
+                    const onMouseDown = (e) => {
+                        isResizing = true;
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        startWidth = parseInt(document.defaultView.getComputedStyle(this).width, 10);
+                        startHeight = parseInt(document.defaultView.getComputedStyle(this).height, 10);
+                        e.preventDefault();
+                    };
+                    
+                    const onMouseMove = (e) => {
+                        if (!isResizing) return;
+                        
+                        const width = startWidth + e.clientX - startX;
+                        const height = startHeight + e.clientY - startY;
+                        
+                        const ratio = startWidth / startHeight;
+                        if (width / height > ratio) {
+                            this.style.width = (height * ratio) + 'px';
+                            this.style.height = height + 'px';
+                        } else {
+                            this.style.width = width + 'px';
+                            this.style.height = (width / ratio) + 'px';
+                        }
+                    };
+                    
+                    const onMouseUp = () => {
+                        isResizing = false;
+                        app.autoSave();
+                    };
+                    
+                    this.addEventListener('mousedown', onMouseDown);
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                });
+                
+                document.addEventListener('click', () => {
+                    img.classList.remove('resizing');
+                    img.style.cursor = 'pointer';
+                });
+            },
+            
+            // ============================================
+            // STATS
+            // ============================================
+            updateStats() {
+                const editor = document.getElementById('editor');
+                const text = editor.innerText || '';
+                
+                const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+                const chars = text.length;
+                const readTime = Math.ceil(words / 200);
+                
+                document.getElementById('wordCount').textContent = words;
+                document.getElementById('charCount').textContent = chars;
+                document.getElementById('readTime').textContent = readTime;
+            },
+            
+            // ============================================
+            // SEARCH
+            // ============================================
+            searchNotes() {
+                const query = document.getElementById('searchInput').value;
+                this.renderFolderTree(query);
+            },
+            
+            // ============================================
+            // CONTEXT MENU
+            // ============================================
+            showContextMenu(e, type, id) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                this.contextMenuItem = { type, id };
+                const menu = document.getElementById('contextMenu');
+                
+                menu.style.display = 'block';
+                menu.style.left = e.pageX + 'px';
+                menu.style.top = e.pageY + 'px';
+            },
+            
+            addItem(folderId) {
+                const name = prompt('Enter name:');
+                if (name) {
+                    const isFolder = confirm('OK for folder, Cancel for document');
+                    if (isFolder) {
+                        this.createFolder(folderId);
+                    } else {
+                        this.createDocument(folderId);
+                    }
+                }
+            },
+            
+            renameItem() {
+                if (this.contextMenuItem) {
+                    if (this.contextMenuItem.type === 'folder') {
+                        this.renameFolder(this.contextMenuItem.id);
+                    } else {
+                        this.renameDocument(this.contextMenuItem.id);
+                    }
+                }
+                document.getElementById('contextMenu').style.display = 'none';
+            },
+            
+            renameFolder(folderId) {
+                const folder = this.data.folders.find(f => f.id === folderId);
+                if (folder) {
+                    const newName = prompt('Rename folder:', folder.name);
+                    if (newName) {
+                        folder.name = newName;
+                        this.saveData();
+                        this.renderFolderTree();
+                        this.showToast(`Renamed folder to "${newName}"`, 'success');
+                    }
+                }
+            },
+            
+            renameDocument(docId) {
+                const doc = this.data.documents.find(d => d.id === docId);
+                if (doc) {
+                    const newName = prompt('Rename document:', doc.title);
+                    if (newName) {
+                        doc.title = newName;
+                        this.saveData();
+                        this.renderFolderTree();
+                        if (this.currentDocId === docId) {
+                            document.getElementById('docTitle').value = newName;
+                        }
+                        this.showToast(`Renamed to "${newName}"`, 'success');
+                    }
+                }
+            },
+            
+            addSubfolder() {
+                if (this.contextMenuItem && this.contextMenuItem.type === 'folder') {
+                    this.createFolder(this.contextMenuItem.id);
+                }
+                document.getElementById('contextMenu').style.display = 'none';
+            },
+            
+            addDocument() {
+                if (this.contextMenuItem && this.contextMenuItem.type === 'folder') {
+                    this.createDocument(this.contextMenuItem.id);
+                }
+                document.getElementById('contextMenu').style.display = 'none';
+            },
+            
+            duplicateItem() {
+                if (this.contextMenuItem && this.contextMenuItem.type === 'document') {
+                    this.duplicateDocument(this.contextMenuItem.id);
+                }
+                document.getElementById('contextMenu').style.display = 'none';
+            },
+            
+            deleteItem() {
+                if (!this.contextMenuItem) return;
+                
+                if (!confirm('Delete this item?')) {
+                    document.getElementById('contextMenu').style.display = 'none';
+                    return;
+                }
+                
+                if (this.contextMenuItem.type === 'folder') {
+                    const folder = this.data.folders.find(f => f.id === this.contextMenuItem.id);
+                    this.deleteFolderRecursive(this.contextMenuItem.id);
+                    this.showToast(`Deleted folder "${folder.name}"`, 'warning');
+                } else {
+                    const doc = this.data.documents.find(d => d.id === this.contextMenuItem.id);
+                    this.data.documents = this.data.documents.filter(d => d.id !== this.contextMenuItem.id);
+                    if (this.currentDocId === this.contextMenuItem.id) {
+                        this.currentDocId = null;
+                        document.getElementById('editorArea').classList.add('hidden');
+                        document.getElementById('emptyState').classList.remove('hidden');
+                    }
+                    this.showToast(`Deleted "${doc.title}"`, 'warning');
+                }
+                
+                this.saveData();
+                this.renderFolderTree();
+                document.getElementById('contextMenu').style.display = 'none';
+            },
+            
+            deleteFolderRecursive(folderId) {
+                this.data.documents = this.data.documents.filter(d => d.folderId !== folderId);
+                
+                const subfolders = this.data.folders.filter(f => f.parentId === folderId);
+                subfolders.forEach(sf => this.deleteFolderRecursive(sf.id));
+                
+                this.data.folders = this.data.folders.filter(f => f.id !== folderId);
+            },
+            
+            // ============================================
+            // MODAL
+            // ============================================
+            showModal(title, callback, isTextarea = false) {
+                document.getElementById('modalTitle').textContent = title;
+                document.getElementById('modalInput').classList.toggle('hidden', isTextarea);
+                document.getElementById('modalTextarea').classList.toggle('hidden', !isTextarea);
+                document.getElementById('modalOverlay').style.display = 'flex';
+                
+                if (isTextarea) {
+                    document.getElementById('modalTextarea').value = '';
+                    document.getElementById('modalTextarea').focus();
+                } else {
+                    document.getElementById('modalInput').value = '';
+                    document.getElementById('modalInput').focus();
+                }
+                
+                this.modalCallback = callback;
+            },
+            
+            closeModal() {
+                document.getElementById('modalOverlay').style.display = 'none';
+                this.modalCallback = null;
+            },
+            
+            confirmModal() {
+                const input = document.getElementById('modalInput');
+                const textarea = document.getElementById('modalTextarea');
+                const value = input.classList.contains('hidden') ? textarea.value : input.value;
+                
+                if (value && this.modalCallback) {
+                    this.modalCallback(value);
+                }
+                this.closeModal();
+            },
+            
+            // ============================================
+            // TOAST NOTIFICATIONS
+            // ============================================
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                
+                const icons = {
+                    success: '✅',
+                    error: '❌',
+                    warning: '⚠️',
+                    info: 'ℹ️'
+                };
+                
+                toast.innerHTML = `<span>${icons[type]}</span><span>${message}</span>`;
+                container.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.animation = 'slideIn 0.3s ease reverse';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            },
+            
+            // ============================================
+            // MARKDOWN HELP
+            // ============================================
+            showMarkdownHelp() {
+                const help = `
+# Markdown Quick Reference
+
+## Text Formatting
+- **Bold**: \`**text**\` or \`__text__\`
+- *Italic*: \`*text*\` or \`_text_\`
+- ~~Strikethrough~~: \`~~text~~\`
+- \`Inline code\`: \`\`code\`\`
+
+## Headers
+\`# H1\`, \`## H2\`, \`### H3\`, etc.
+
+## Lists
+- Unordered: \`- item\` or \`* item\`
+- Ordered: \`1. item\`
+
+## Links & Images
+- Link: \`[text](url)\`
+- Image: \`![alt](url)\`
+
+## Code Blocks
+\`\`\`language
+code here
+\`\`\`
+
+## Math
+- Inline: \`$E=mc^2$\`
+- Display: \`$$...$$\`
+
+## Tables
+\`| Header | Header |\`
+\`| ------ | ------ |\`
+\`| Cell | Cell |\`
+
+> Blockquote: \`> text\`
+
+---
+
+Click headers to fold/unfold content!
+                `;
+                
+                alert(help);
+            },
+            
+            // ============================================
+            // UTILITY
+            // ============================================
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            },
+            
+            // ============================================
+            // EXPORT FUNCTIONS
+            // ============================================
+            toggleExportMenu() {
+                const menu = document.getElementById('exportMenu');
+                menu.classList.toggle('show');
+                
+                // Update document export options availability
+                const hasDocument = this.currentDocId !== null;
+                document.getElementById('exportMdOption').classList.toggle('disabled', !hasDocument);
+                document.getElementById('exportPdfOption').classList.toggle('disabled', !hasDocument);
+                document.getElementById('exportRtfOption').classList.toggle('disabled', !hasDocument);
+            },
+            
+            exportAsZip() {
+                if (this.data.documents.length === 0 && this.data.folders.length === 0) {
+                    this.showToast('No documents to export', 'warning');
+                    return;
+                }
+                
+                const zip = new JSZip();
+                
+                // Add each document as a markdown file
+                this.data.documents.forEach(doc => {
+                    const filename = `${doc.title.replace(/[/\\?%*:|"<>]/g, '_')}.md`;
+                    zip.file(filename, this.documentToMarkdown(doc));
+                });
+                
+                // Add metadata
+                const metadata = {
+                    exportDate: new Date().toISOString(),
+                    documentCount: this.data.documents.length,
+                    folderCount: this.data.folders.length
+                };
+                zip.file('metadata.json', JSON.stringify(metadata, null, 2));
+                
+                // Generate and download
+                zip.generateAsync({ type: 'blob' }).then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `wordpad-export-${new Date().getTime()}.zip`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    
+                    this.showToast('Exported as ZIP', 'success');
+                    document.getElementById('exportMenu').classList.remove('show');
+                });
+            },
+            
+            exportDocumentAsMarkdown() {
+                if (!this.currentDocId) {
+                    this.showToast('Select a document first', 'warning');
+                    return;
+                }
+                
+                const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                if (!doc) return;
+                
+                const content = this.documentToMarkdown(doc);
+                const blob = new Blob([content], { type: 'text/markdown' });
+                this.downloadBlob(blob, `${doc.title}.md`);
+                
+                this.showToast('Exported as Markdown', 'success');
+                document.getElementById('exportMenu').classList.remove('show');
+            },
+            
+            exportDocumentAsPdf() {
+                if (!this.currentDocId) {
+                    this.showToast('Select a document first', 'warning');
+                    return;
+                }
+                
+                const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                if (!doc) return;
+                
+                // Use jsPDF
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF();
+                
+                // Add title
+                pdf.setFontSize(16);
+                pdf.text(doc.title, 10, 15);
+                
+                // Add date
+                pdf.setFontSize(10);
+                pdf.setTextColor(128);
+                pdf.text(`Created: ${new Date(doc.createdAt).toLocaleDateString()}`, 10, 22);
+                
+                // Add content (strip HTML)
+                pdf.setTextColor(0);
+                pdf.setFontSize(11);
+                const text = this.stripHtml(doc.content);
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const xOffset = 10;
+                const yOffset = 30;
+                const pageWidthInMM = pageWidth - 2 * xOffset;
+                
+                const splitText = pdf.splitTextToSize(text, pageWidthInMM);
+                let yPosition = yOffset;
+                
+                splitText.forEach(line => {
+                    if (yPosition > pageHeight - 10) {
+                        pdf.addPage();
+                        yPosition = 10;
+                    }
+                    pdf.text(line, xOffset, yPosition);
+                    yPosition += 5;
+                });
+                
+                pdf.save(`${doc.title}.pdf`);
+                
+                this.showToast('Exported as PDF', 'success');
+                document.getElementById('exportMenu').classList.remove('show');
+            },
+            
+            exportDocumentAsRtf() {
+                if (!this.currentDocId) {
+                    this.showToast('Select a document first', 'warning');
+                    return;
+                }
+                
+                const doc = this.data.documents.find(d => d.id === this.currentDocId);
+                if (!doc) return;
+                
+                const rtfContent = this.documentToRtf(doc);
+                const blob = new Blob([rtfContent], { type: 'application/rtf' });
+                this.downloadBlob(blob, `${doc.title}.rtf`);
+                
+                this.showToast('Exported as RTF', 'success');
+                document.getElementById('exportMenu').classList.remove('show');
+            },
+            
+            documentToMarkdown(doc) {
+                const title = `# ${doc.title}\n\n`;
+                const metadata = `*Created: ${new Date(doc.createdAt).toLocaleString()}*\n*Updated: ${new Date(doc.updatedAt).toLocaleString()}*\n\n`;
+                const content = this.htmlToMarkdown(doc.content);
+                return title + metadata + content;
+            },
+            
+            documentToRtf(doc) {
+                const text = this.stripHtml(doc.content);
+                const safeName = doc.title.replace(/[\\\{\}]/g, '');
+                
+                // RTF header and basic formatting
+                let rtf = '{\\rtf1\\ansi\\ansicpg1252\\cocoartf2\\cuc\n';
+                rtf += '{\\colortbl;\\red255\\green255\\blue255;}\n';
+                rtf += '{\\*\\expandedcolortbl;;}\n';
+                rtf += 'deff0\n';
+                rtf += 'viewkind4\\uc1\\pard\\f0\\fs20';
+                
+                // Add title
+                rtf += `\\pard{\\b ${safeName}}\\par\\pard\\par`;
+                
+                // Add metadata
+                rtf += `Created: ${new Date(doc.createdAt).toLocaleString()}\\par`;
+                rtf += `Updated: ${new Date(doc.updatedAt).toLocaleString()}\\par\\par`;
+                
+                // Add content - escape RTF special characters
+                const escapedText = text
+                    .replace(/\\/g, '\\\\')
+                    .replace(/\{/g, '\\{')
+                    .replace(/\}/g, '\\}')
+                    .replace(/\n/g, '\\par\\pard ');
+                
+                rtf += escapedText;
+                rtf += '\\par}';
+                
+                return rtf;
+            },
+            
+            htmlToMarkdown(html) {
+                let text = html
+                    .replace(/<h1[^>]*>(.*?)<\/h1>/gi, '# $1\n\n')
+                    .replace(/<h2[^>]*>(.*?)<\/h2>/gi, '## $1\n\n')
+                    .replace(/<h3[^>]*>(.*?)<\/h3>/gi, '### $1\n\n')
+                    .replace(/<h4[^>]*>(.*?)<\/h4>/gi, '#### $1\n\n')
+                    .replace(/<h5[^>]*>(.*?)<\/h5>/gi, '##### $1\n\n')
+                    .replace(/<h6[^>]*>(.*?)<\/h6>/gi, '###### $1\n\n')
+                    .replace(/<strong[^>]*>(.*?)<\/strong>/gi, '**$1**')
+                    .replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**')
+                    .replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*')
+                    .replace(/<i[^>]*>(.*?)<\/i>/gi, '*$1*')
+                    .replace(/<u[^>]*>(.*?)<\/u>/gi, '_$1_')
+                    .replace(/<s[^>]*>(.*?)<\/s>/gi, '~~$1~~')
+                    .replace(/<blockquote[^>]*>(.*?)<\/blockquote>/gi, '> $1\n\n')
+                    .replace(/<code[^>]*>(.*?)<\/code>/gi, '`$1`')
+                    .replace(/<pre[^>]*>(.*?)<\/pre>/gi, '```\\n$1\\n```\\n\\n')
+                    .replace(/<br\\s*\\/?>/gi, '\n')
+                    .replace(/<p[^>]*>(.*?)<\/p>/gi, '$1\n\n')
+                    .replace(/<div[^>]*>(.*?)<\/div>/gi, '$1\n')
+                    .replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n')
+                    .replace(/<[^>]+>/g, '');
+                
+                return text.replace(/\n\n+/g, '\n\n').trim();
+            },
+            
+            stripHtml(html) {
+                const div = document.createElement('div');
+                div.innerHTML = html;
+                return div.textContent || div.innerText || '';
+            },
+            
+            downloadBlob(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        };
+
+        // Initialize app
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
